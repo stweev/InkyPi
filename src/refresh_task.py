@@ -69,6 +69,10 @@ class RefreshTask:
         Exceptions:
         - Captures and logs any unexpected errors during execution to prevent the thread from exiting.
         """
+        # Persist the first tick, then write only after a refresh or playlist
+        # transition. A failed write must be retried even on an idle tick.
+        unsaved = object()
+        saved_playlist = unsaved
         while True:
             try:
                 with self.condition:
@@ -118,7 +122,10 @@ class RefreshTask:
                         # update latest refresh data in the device config
                         self.device_config.refresh_info = RefreshInfo(**refresh_info)
 
-                    self.device_config.write_config()
+                    if refresh_action or saved_playlist != playlist_manager.active_playlist:
+                        saved_playlist = unsaved
+                        self.device_config.write_config()
+                        saved_playlist = playlist_manager.active_playlist
 
             except Exception as e:
                 logging.exception('Exception during refresh')
