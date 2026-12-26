@@ -3,6 +3,9 @@
 ## Bootstrap
 @~/workspace/AGENTS.md
 
+Read `~/workspace/AGENTS.md` once unless already loaded. Follow its model
+selection rules before choosing a model or delegating substantive work.
+
 ## This Project
 
 Open-source E-Ink display app for Raspberry Pi with a web interface. Python/Flask backend, plugin architecture for display content (clock, weather, AI image/text, newspaper, image upload).
